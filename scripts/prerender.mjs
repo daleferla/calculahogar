@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const root=resolve('dist');
 const template=await readFile(resolve(root,'index.html'),'utf8');
-const origin=(process.env.VITE_SITE_URL||'https://calculahogar.pages.dev').replace(/\/$/,'');
+const origin=(process.env.VITE_SITE_URL||'https://calculahogar.d-ferlabra.workers.dev').replace(/\/$/,'');
 const escape=(value='')=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 let serverBundle=resolve('dist-ssr','entry-server.js');
 try{await access(serverBundle)}catch{
