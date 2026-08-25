@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+.npm-cache/
+preview/
+preview-current/
+preview_server.py
+*.log
+.env
+.DS_Store
