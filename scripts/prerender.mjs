@@ -1,11 +1,20 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { metadata, render, routes } from '../dist-ssr/entry-server.js';
+import { pathToFileURL } from 'node:url';
 
 const root=resolve('dist');
 const template=await readFile(resolve(root,'index.html'),'utf8');
 const origin=(process.env.VITE_SITE_URL||'https://calculahogar.pages.dev').replace(/\/$/,'');
 const escape=(value='')=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let serverBundle=resolve('dist-ssr','entry-server.js');
+try{await access(serverBundle)}catch{
+  const assetsDirectory=resolve('dist-ssr','assets');
+  const files=await readdir(assetsDirectory);
+  const hashedEntry=files.find(file=>/^entry-server-.*\.js$/.test(file));
+  if(!hashedEntry)throw new Error('No se encontró la salida SSR necesaria para prerenderizar.');
+  serverBundle=resolve(assetsDirectory,hashedEntry);
+}
+const {metadata,render,routes}=await import(pathToFileURL(serverBundle).href);
 
 for(const route of routes){
   const meta=metadata(route);
