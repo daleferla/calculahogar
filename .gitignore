@@ -6,5 +6,6 @@ preview/
 preview-current/
 preview_server.py
 *.log
+work/
 .env
 .DS_Store
